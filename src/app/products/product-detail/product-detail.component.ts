@@ -1,0 +1,65 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { DropdownDirective } from '../../shared/directive/dropdown';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ProductsService } from '../products.service';
+import { Product } from '../../shared/models/product.model';
+
+@Component({
+  selector: 'app-product-detail',
+  imports: [DropdownDirective],
+  templateUrl: './product-detail.component.html',
+  styleUrl: './product-detail.component.css',
+  standalone: true,
+})
+export class ProductDetailComponent implements OnInit {
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private productsService = inject(ProductsService);
+
+  product = signal<Product | null>(null);
+  isLoading = signal<boolean>(true);
+  errorMsg = signal<string>("");
+  id!: number;
+
+  loadProduct(id: number) {
+    this.productsService.getProductById(id).subscribe({
+      next: (data) => {
+        this.product.set(data);
+        this.isLoading.set(false);
+      }, error: (err) => {
+        console.error("Error getting product by id", err);
+        this.isLoading.set(false);
+        this.errorMsg.set("Something wrong happened");
+      }
+    })
+  }
+
+  ngOnInit(): void {
+    this.loadProduct(Number(this.route.snapshot.paramMap.get("id")));
+    this.route.params.subscribe((params: Params) => {
+      this.product.set(null);
+      this.isLoading.set(true);
+      this.id = params["id"];
+      this.loadProduct(Number(this.route.snapshot.paramMap.get("id")));
+    })
+  }
+
+  onAddProduct() {
+
+  }
+
+  onEditProduct() {
+
+  }
+
+  onDeleteProduct() {
+    this.productsService.deleteProductById(this.id).subscribe({
+      next: () => {
+        this.router.navigate(["/products"]);
+      }, error: (err) => {
+        console.log("error deleting product by id", err);
+        this.errorMsg.set("Something wrong happened");
+      }
+    })
+  }
+}

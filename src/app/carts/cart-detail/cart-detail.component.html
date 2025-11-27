@@ -1,0 +1,33 @@
+@if(cart() &&!isLoading()) {
+<div class="row">
+  <div class="col-xs-12">
+    <h1>Cart Detail</h1>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <h4>Cart Id: {{cart()!.id}} | User Id: {{cart()!.userId}}</h4>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <div class="btn-group" appDropdown>
+      <button class="btn btn-primary dropdown-toggle" type="button">
+        Manage Cart
+        <span class="caret"></span>
+      </button>
+      <ul class="dropdown-menu">
+        <li>
+          <a style="cursor: pointer;" (click)="onDeleteCart()">Delete Cart</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+@for(cartProduct of cart()!.products; track `${cart()!.id}-${cartProduct.productId}`){
+<hr>
+<app-cart-product [cartProduct]="cartProduct"></app-cart-product>
+}
+} @else {
+<p>Loading...</p>
+}

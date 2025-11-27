@@ -1,0 +1,48 @@
+@if(user() && !isLoading()) {
+<div class="row">
+    <div class="col-xs-12">
+        <img src="{{userImageUrl}}" alt="" class="img-responsive">
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        <h1>{{user()!.username}}</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        <div class="btn-group" appDropdown>
+            <button class="btn btn-primary dropdown-toggle" type="button">
+                Manage User
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a style="cursor: pointer;" (click)="onDeleteUser()">Delete User</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        Fullname: {{user()!.name.firstname}} {{user()!.name.lastname}}
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        Email: {{user()!.email}}
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        Phone: {{user()!.phone}}
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+        Address: {{user()!.address.city}}, {{user()!.address.street}}, {{user()!.address.number}},
+        {{user()!.address.zipcode}}
+    </div>
+</div>
+} @else {
+<p>Loading...</p>
+}

@@ -1,0 +1,8 @@
+<hr>
+<div class="row">
+    <div class="col-xs-12">
+        @for (user of users(); track user.id) {
+        <app-user-item [user]="user"></app-user-item>
+        }
+    </div>
+</div>

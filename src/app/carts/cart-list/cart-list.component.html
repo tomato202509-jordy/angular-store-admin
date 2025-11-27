@@ -1,0 +1,8 @@
+<hr>
+<div class="row">
+  <div class="col-xs-12">
+    @for(cart of carts(); track cart.id) {
+    <app-cart-item [cart]="cart"></app-cart-item>
+    }
+  </div>
+</div>

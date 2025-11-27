@@ -1,0 +1,14 @@
+<a routerLinkActive="active" [routerLink]="[cart().id]" class="list-group-item clearfix">
+  <h4 class="list-group-item-heading">
+    Cart Id: {{cart().id}}
+  </h4>
+  <p class="list-group-item-text">
+    User Id: {{cart().userId}}
+  </p>
+  <p class="list-group-item-text">
+    Date: {{cart().date}}
+  </p>
+  <p class="list-group-item-text">
+    Product Count: {{cart().products.length}}
+  </p>
+</a>

@@ -1,0 +1,51 @@
+@if(product() && !isLoading()) {
+<div class="row">
+  <div class="col-xs-12">
+    <img src="{{product()?.image}}" alt="" class="img-responsive">
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <h1>{{product()?.title}}</h1>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    <div class="btn-group" appDropdown>
+      <button class="btn btn-primary dropdown-toggle" type="button">
+        Manage Product
+        <span class="caret"></span>
+      </button>
+      <ul class="dropdown-menu">
+        <li>
+          <a style="cursor: pointer;" (click)="onAddProduct()">Add Product</a>
+          <a style="cursor: pointer;" (click)="onEditProduct()">Edit Product</a>
+          <a style="cursor: pointer;" (click)="onDeleteProduct()">Delete Product</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    Category: {{product()?.category}}
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    Price: {{product()?.price}}
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    Rating: {{product()?.rating?.rate}} ({{product()?.rating?.count}})
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12">
+    Description: {{product()?.description}}
+  </div>
+</div>
+} @else {
+<p>Loading...</p>
+}
