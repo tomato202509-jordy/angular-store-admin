@@ -7,12 +7,12 @@ export class Product {
         public category: string,
         public image: string,
         public rating: Rating,
-    ) {}
+    ) { }
 }
 
-class Rating {
+export class Rating {
     constructor(
         public rate: number,
         public count: number,
-    ) {}
+    ) { }
 }
