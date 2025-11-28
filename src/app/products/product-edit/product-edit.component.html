@@ -1,4 +1,6 @@
-@if(!isLoading()) {
+@if(errorMsg()) {
+<p>{{errorMsg()}}</p>
+} @else if(!isLoading()) {
 <div class="row">
   <div class="col-xs-12">
     <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
