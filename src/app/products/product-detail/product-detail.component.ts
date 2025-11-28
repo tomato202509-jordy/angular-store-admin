@@ -44,12 +44,8 @@ export class ProductDetailComponent implements OnInit {
     })
   }
 
-  onAddProduct() {
-
-  }
-
   onEditProduct() {
-
+    this.router.navigate(["edit"], { relativeTo: this.route })
   }
 
   onDeleteProduct() {
