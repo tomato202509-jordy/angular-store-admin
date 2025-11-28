@@ -20,14 +20,38 @@ export class ProductsService {
 
   // post
   addProduct(title: string, price: number, description: string, category: string, image: string): Observable<Product> {
+    console.log("add product called")
     return this.http.post<Product>("https://fakestoreapi.com/products", {
       title, price, description, category, image
     }).pipe(tap(data => {
+      console.log("addProduct response data", data)
       this.products.set(this.products().concat([new Product(data.id, data.title, data.price, data.description, data.category, data.image, new Rating(0, 0))]))
     }))
   }
 
   // patch
+  editProduct(id: number, title: string, price: number, description: string, category: string, image: string): Observable<Product> {
+    return this.http.patch<Product>(`https://fakestoreapi.com/products/${id}`, {
+      title, price, description, category, image
+    }).pipe(tap(data => {
+      this.products.set(
+        this.products().map((product) => {
+          if (product.id !== Number(id)) {
+            return product;
+          } else {
+            return {
+              ...product,
+              title: title,
+              price: price,
+              description: description,
+              category: category,
+              image: image
+            }
+          }
+        })
+      )
+    }))
+  }
 
   deleteProductById(id: number): Observable<void> {
     return this.http.delete<void>(`https://fakestoreapi.com/products/${id}`).pipe(tap({

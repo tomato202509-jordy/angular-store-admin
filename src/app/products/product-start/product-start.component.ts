@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './product-start.component.html',
   styleUrl: './product-start.component.css',
-  standalone: true
+  // standalone: true
 })
 export class ProductStartComponent {
 

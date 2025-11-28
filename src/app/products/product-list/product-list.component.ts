@@ -29,4 +29,8 @@ export class ProductListComponent implements OnInit {
       }
     })
   }
+
+  onNewProduct() {
+    this.router.navigate(["new"], { relativeTo: this.route })
+  }
 }
