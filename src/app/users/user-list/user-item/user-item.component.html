@@ -1,11 +1,14 @@
-<a routerLinkActive="active" [routerLink]="[user().id]" class="list-group-item clearfix">
-    <div class="pull-left">
+<a routerLinkActive="active" [routerLink]="[user().id]"
+    class="list-group-item d-flex flex-row justify-content-between clearfix mb-3 border border-2 rounded p-2">
+    <div class="image-container d-flex justify-content-center align-items-center">
+        <img src="{{userImageUrl}}" alt="{{user().username}}" class="img-responsive">
+    </div>
+    <div class=" d-flex flex-column justify-content-center flex-grow-1">
         <h4 class="list-group-item-heading">
             {{user().username}}
         </h4>
-        <p class="list-group-item-text">{{`${user().name.firstname} ${user().name.lastname}`}}</p>
+        <p class="list-group-item-text">
+            {{`${capitalizeFirstLetter(user().name.firstname)}
+            ${capitalizeFirstLetter(user().name.lastname)}`}}</p>
     </div>
-    <span class="pull-right">
-        <img src="{{userImageUrl}}" alt="{{user().username}}" class="img-responsive">
-    </span>
 </a>

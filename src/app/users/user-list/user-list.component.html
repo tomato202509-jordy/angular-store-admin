@@ -1,6 +1,5 @@
-<hr>
-<div class="row">
-    <div class="col-xs-12">
+<div class="row mt-4">
+    <div class="col-xs-12 overflow-y-auto vh-100">
         @for (user of users(); track user.id) {
         <app-user-item [user]="user"></app-user-item>
         }

@@ -39,3 +39,7 @@ export function getFieldErrorMessage(field: ProductField | UserField, errors: Va
 
   return `${field} ${errorMsg}`;
 }
+
+export function capitalizeFirstLetter(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
