@@ -1,12 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DropdownDirective } from '../../shared/directive/dropdown';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ProductsService } from '../products.service';
 import { Product } from '../../shared/models/product.model';
+import { ErrorMessageComponent } from "../../shared/components/error-message/error-message.component";
+import { LoaderComponent } from "../../shared/components/loader/loader.component";
 
 @Component({
   selector: 'app-product-detail',
-  imports: [DropdownDirective],
+  imports: [ErrorMessageComponent, LoaderComponent],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css',
   standalone: true,

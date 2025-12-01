@@ -6,20 +6,11 @@ p {
   margin-bottom: 10px;
 }
 
-span {
-  font-weight: bold;
-}
-
-.product-detail-container,
-.dropdown-container {
-  margin-top: 20px;
-}
-
-.loader-container {
-  height: 100vh;
-}
-
 h1 {
   margin-top: 20px;
   font-size: 28px;
+}
+
+.img-responsive {
+  max-width: 300px;
 }

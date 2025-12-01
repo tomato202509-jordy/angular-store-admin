@@ -3,13 +3,14 @@ import { ProductsService } from '../products.service';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { getFieldErrorMessage, ProductField } from '../../shared/utils/form-error-message';
-import { Product } from '../../shared/models/product.model';
 import { imageUrlValidator } from '../../shared/validators/image-url.validator';
 import { CommonModule } from '@angular/common';
+import { ErrorMessageComponent } from "../../shared/components/error-message/error-message.component";
+import { LoaderComponent } from "../../shared/components/loader/loader.component";
 
 @Component({
   selector: 'app-product-edit',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, ErrorMessageComponent, LoaderComponent],
   templateUrl: './product-edit.component.html',
   styleUrl: './product-edit.component.css',
   standalone: true,
@@ -20,10 +21,11 @@ export class ProductEditComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private formBuilder = inject(FormBuilder);
   getFieldErrorMessage = getFieldErrorMessage;
-  // product = signal<Product | null>(null);
+
   id!: number;
   productField = ProductField;
-  isLoading = signal<boolean>(true);
+  isFetchingDataLoading = signal<boolean>(true);
+  isUpdatingDataLoading = signal<boolean>(false);
   errorMsg = signal<string>("");
 
   productForm = this.formBuilder.nonNullable.group({
@@ -37,7 +39,7 @@ export class ProductEditComponent implements OnInit {
   loadProduct(id: number) {
     this.productsService.getProductById(id).subscribe({
       next: (product) => {
-        this.isLoading.set(false);
+        this.isFetchingDataLoading.set(false);
         this.productForm.setValue({
           title: product.title,
           description: product.description,
@@ -46,7 +48,7 @@ export class ProductEditComponent implements OnInit {
           image: product.image
         })
       }, error: (err) => {
-        this.isLoading.set(false);
+        this.isFetchingDataLoading.set(false);
         this.errorMsg.set("Something wrong happened");
         console.error("Error getting product by id", err);
       }
@@ -57,13 +59,16 @@ export class ProductEditComponent implements OnInit {
   ngOnInit(): void {
     this.loadProduct(Number(this.route.snapshot.paramMap.get("id")));
     this.route.params.subscribe((params: Params) => {
-      this.isLoading.set(true);
+      this.isFetchingDataLoading.set(true);
       this.id = params["id"];
       this.loadProduct(Number(this.route.snapshot.paramMap.get("id")));
     })
+
   }
 
   onSubmit() {
+    this.isUpdatingDataLoading.set(true)
+    this.productForm.disable()
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
@@ -81,7 +86,8 @@ export class ProductEditComponent implements OnInit {
       next: () => this.onCancel(),
       error: (err) => {
         console.error("Error submitting product", err);
-        this.isLoading.set(false);
+        this.isUpdatingDataLoading.set(false);
+        this.productForm.enable()
         this.errorMsg.set("Something wrong happened");
       }
     })

@@ -12,7 +12,7 @@ import { ProductNewComponent } from './products/product-new/product-new.componen
 import { ProductEditComponent } from './products/product-edit/product-edit.component';
 
 export const routes: Routes = [
-    { path: "", redirectTo: "/users", pathMatch: "full" },
+    { path: "", redirectTo: "/products", pathMatch: "full" },
     {
         path: "users", component: UsersComponent, children: [
             { path: "", component: UserStartComponent },

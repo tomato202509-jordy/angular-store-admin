@@ -21,7 +21,7 @@ export class ProductNewComponent {
   private formBuilder = inject(FormBuilder);
   getFieldErrorMessage = getFieldErrorMessage;
   productField = ProductField;
-  isLoading = signal<boolean>(true);
+  isLoading = signal<boolean>(false);
   errorMsg = signal<string>("");
 
   productForm = this.formBuilder.nonNullable.group({
@@ -37,12 +37,15 @@ export class ProductNewComponent {
       this.productForm.markAllAsTouched();
       return;
     }
+    this.isLoading.set(true)
+    this.productForm.disable()
     const formValue = this.productForm.getRawValue();
     this.productsService.addProduct(formValue.title, formValue.price as number, formValue.description, formValue.category, formValue.image).subscribe({
       next: () => this.onCancel(),
       error: (err) => {
         console.error("Error submitting product", err);
         this.isLoading.set(false);
+        this.productForm.enable()
         this.errorMsg.set("Something wrong happened");
       }
     })

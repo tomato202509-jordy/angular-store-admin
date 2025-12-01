@@ -1,6 +1,5 @@
 a {
   cursor: pointer;
-  /* margin-bottom: 10px !important; */
 }
 
 img {
@@ -8,14 +7,11 @@ img {
   max-width: 100px;
 }
 
-
 .list-group-item {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-
-.list-group-item-text {}
 
 .product-item-detail-container {
   flex-grow: 1;
@@ -37,4 +33,12 @@ p {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.active {
+  background-color: #e9ecef;
+}
+
+a:hover {
+  background-color: #e9ecef;
 }
