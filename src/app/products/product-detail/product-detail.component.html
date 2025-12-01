@@ -1,15 +1,15 @@
 @if(product() && !isLoading()) {
 <div class="row">
   <div class="col-xs-12">
-    <img src="{{product()?.image}}" alt="" class="img-responsive">
-  </div>
-</div>
-<div class="row">
-  <div class="col-xs-12">
     <h1>{{product()?.title}}</h1>
   </div>
 </div>
 <div class="row">
+  <div class="col-xs-12">
+    <img src="{{product()?.image}}" alt="" class="img-responsive">
+  </div>
+</div>
+<div class="row dropdown-container">
   <div class="col-xs-12">
     <div class="btn-group" appDropdown>
       <button class="btn btn-primary dropdown-toggle" type="button">
@@ -25,26 +25,29 @@
     </div>
   </div>
 </div>
-<div class="row">
+<div class="row product-detail-container">
   <div class="col-xs-12">
-    Category: {{product()?.category}}
+    <p><span>Category:</span> {{product()?.category}}</p>
   </div>
 </div>
 <div class="row">
   <div class="col-xs-12">
-    Price: {{product()?.price}}
+    <p><span>Price:</span> {{product()?.price}}</p>
   </div>
 </div>
 <div class="row">
   <div class="col-xs-12">
-    Rating: {{product()?.rating?.rate}} ({{product()?.rating?.count}})
+    <p><span>Rating:</span> {{product()?.rating?.rate}} ({{product()?.rating?.count}})</p>
   </div>
 </div>
 <div class="row">
   <div class="col-xs-12">
-    Description: {{product()?.description}}
+    <p><span>Description:</span> {{product()?.description}}</p>
   </div>
 </div>
 } @else {
-<p>Loading...</p>
+<div class="d-flex align-items-center">
+  <strong>Loading...</strong>
+  <div class="spinner-border ms-auto text-primary" role="status" aria-hidden="true"></div>
+</div>
 }

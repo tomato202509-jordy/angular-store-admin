@@ -1,11 +1,18 @@
-<a routerLinkActive="active" [routerLink]="[product().id]" class="list-group-item clearfix">
-  <div class="pull-left">
+<a routerLinkActive="active" [routerLink]="[product().id]" class="list-group-item clearfix mb-4">
+  <div class="image-container">
+    <img src="{{product().image}}" alt="{{product().title}}" class="img-responsive">
+  </div>
+  <div class="product-item-detail-container">
     <h4 class="list-group-item-heading">
       {{product().title}}
     </h4>
-    <p class="list-group-item-text">{{`Category: ${product().category} Price: ${product().price}`}}</p>
+    <p class="list-group-item-text">
+      <strong>Category:</strong>
+      {{` ${product().category}`}}
+    </p>
+    <p class="list-group-item-text">
+      <strong>Price:</strong>
+      {{` ${product().price}`}}
+    </p>
   </div>
-  <span class="pull-right">
-    <img src="{{product().image}}" alt="{{product().title}}" class="img-responsive">
-  </span>
 </a>
